@@ -6,7 +6,7 @@ let paddle_width = 110;
 let paddle_height = 20;
 
 let object_width = 100;
-let object_height = 351;
+let object_height = 251;
 
 let x = 10;
 let y = 10;
@@ -38,8 +38,8 @@ function preload() {
 function setup() {
   createCanvas(400, 400);
 
-  img_x = width/2
-  img_y = height/2
+  img_x = width / 2
+  img_y = height / 2
 
   resetGame("Start");
 }
@@ -52,12 +52,12 @@ function resetGame(input) {
 function draw() {
   background(220);
 
-  
+
 
 
   objectLand();
-  if(land==false){
-      ballBounce();
+  if (land == false) {
+    ballBounce();
   }
   ballDisplay()
   paddle();
@@ -69,10 +69,16 @@ function paddle() {
   if (keyIsPressed == true) {
     if (key == "a") {
       rotate(0.07);
-  
+
     } else if (key == "d") {
       rotate(-0.07);
- 
+
+    } else if (key == "r") {
+      ball_y = -50
+      ball_x = 100
+      ySpeed = 0.1;
+      xSpeed = 0.1;
+      land = false
     }
   }
 
@@ -98,13 +104,13 @@ function ballBounce() {
   ySpeed = ySpeed * 0.995;
 
   //código que faz pinchar
-  if (ball_y + diameter > mouseY &&  pincharR == false) {
+  if (ball_y + diameter > mouseY && pincharR == false) {
     let d = dist(ball_x, ball_y, mouseX, mouseY);
-    if (d < paddle_width / 2+diameter/2) {
+    if (d < paddle_width / 2 + diameter / 2) {
       ySpeed = -ySpeed; //a bola pincha com este pedacinho de código
       ball_y = ball_y - diameter;
-      
-    
+
+
 
       if (keyIsPressed == true && pincharR == false) {
         if (key == "a") {
@@ -117,13 +123,13 @@ function ballBounce() {
       }
     }
   }
-  
-  if(ball_x < novoX &&  pincharR == true){
+
+  if (ball_x < novoX && pincharR == true) {
     ball_x = ball_x + 1
-  } else if(ball_x > novoX && pincharR == true){
+  } else if (ball_x > novoX && pincharR == true) {
     ball_x = ball_x - 1
   } else {
-     pincharR = false;
+    pincharR = false;
   }
 
   // reinicia a bola
@@ -134,23 +140,23 @@ function ballBounce() {
   }
 }
 
-function ballDisplay(){
-    fill(255, 184, 51);
+function ballDisplay() {
+  fill(255, 184, 51);
   ellipse(ball_x, ball_y, diameter, diameter);
 }
 
 function objectLand() {
-    
+
   rectMode(CORNER);
   fill(49, 74, 47);
-  image(babi, img_x, img_y, object_width, object_height); 
-  
-  
-  //parte de aterrar
-  if (ball_x > width/2 && ball_x < width/2 + object_width){
-    if(ball_y > height/2 && ball_y < height/2 + object_height){
-           land = true
-       }
+  image(babi, img_x, img_y, object_width, object_height);
 
-  } 
+
+  //parte de aterrar
+  if (ball_x > width / 2 && ball_x < width / 2 + object_width) {
+    if (ball_y > height / 2 && ball_y < height / 2 + object_height) {
+      land = true
+    }
+
+  }
 }
